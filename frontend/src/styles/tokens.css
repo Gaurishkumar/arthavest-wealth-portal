@@ -1,0 +1,35 @@
+/* Design tokens. Every colour and size in the app comes from here. */
+:root {
+  --ink: #0f2b2a;
+  --ink-2: #45605e;
+  --ink-3: #657c7a;
+  --paper: #f2f6f4;
+  --sheet: #ffffff;
+  --sunken: #e9f0ed;
+  --line: #d5e0dc;
+  --line-strong: #85a09b;
+
+  --brand: #0b5d56;
+  --brand-deep: #063b3a;
+  --brand-tint: #dcece8;
+  --marigold: #f0b63f;
+
+  --good: #17693f;   --good-tint: #ddf1e4;
+  --warn: #8a5200;   --warn-tint: #fdedcf;
+  --bad: #a3221c;    --bad-tint: #fbe3e0;
+  --info: #24548f;   --info-tint: #e0ebf8;
+
+  /* One hue per product family, like banknote denominations. */
+  --hue-Savings: #1f6b4c;
+  --hue-FixedDeposit: #3f4f9c;
+  --hue-MutualFund: #9a5b00;
+  --hue-ManagedPortfolio: #8e2a5b;
+  --hue-Loan: #2c6383;
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono Variable', ui-monospace, monospace;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --radius: 10px;
+  --rail: 244px;
+}

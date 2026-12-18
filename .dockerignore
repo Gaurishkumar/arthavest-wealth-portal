@@ -1,0 +1,10 @@
+**/bin
+**/obj
+**/node_modules
+**/App_Data
+src/WealthPortal.Api/wwwroot
+.env
+.git
+.claude
+docs
+tests

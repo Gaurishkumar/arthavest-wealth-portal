@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WealthPortal.Api/WealthPortal.Api.csproj" />
+    <Project Path="src/WealthPortal.Application/WealthPortal.Application.csproj" />
+    <Project Path="src/WealthPortal.Domain/WealthPortal.Domain.csproj" />
+    <Project Path="src/WealthPortal.Infrastructure/WealthPortal.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WealthPortal.IntegrationTests/WealthPortal.IntegrationTests.csproj" />
+    <Project Path="tests/WealthPortal.UnitTests/WealthPortal.UnitTests.csproj" />
+  </Folder>
+</Solution>
