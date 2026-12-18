@@ -4,6 +4,14 @@ A full-stack wealth management portal. Customers register, complete a profile, u
 
 Built for an internship pre-assessment (Project 3: Wealth Management, .NET Core + AWS).
 
+## Live demo
+
+**http://13.206.8.225**
+
+- Deployed on AWS (Mumbai). HTTPS through CloudFront is waiting for AWS account verification, so the site is plain HTTP for now. **Use made-up data only, and don't use a password you use anywhere else.**
+- Register as a customer to try it. Staff accounts aren't public.
+- The server is sometimes stopped to save cloud credits, so the site may be offline.
+
 ![Arthavest cloud architecture](docs/images/architecture.png)
 
 ## Features
