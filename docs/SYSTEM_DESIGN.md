@@ -76,7 +76,7 @@ flowchart LR
   API -- "EF Core" --> DB[("SQL Server / Amazon RDS")]
   BG -- "poll outbox" --> DB
   API -- "IDocumentStorage" --> S3["Local disk (dev) / Amazon S3 (prod)"]
-  BG -- "IEmailSender" --> SES["File drop / Amazon SES (adapter ready)"]
+  BG -- "IEmailSender" --> SES["Email file drop (not sent)"]
   API -- "ITicketAssistant" --> AI["Rule engine / Google Gemini / Claude on Bedrock"]
   BG -- "auto-analyse new tickets" --> AI
 ```
@@ -88,7 +88,7 @@ A **modular monolith**: one process, clear internal modules. Four or five module
 ```mermaid
 flowchart TB
   Api["WealthPortal.Api<br/>controllers, middleware, auth policies, composition root"]
-  Infra["WealthPortal.Infrastructure<br/>EF Core, Identity, JWT, S3/SES/Gemini/Bedrock adapters, outbox worker"]
+  Infra["WealthPortal.Infrastructure<br/>EF Core, Identity, JWT, S3/Gemini adapters, outbox worker"]
   App["WealthPortal.Application<br/>use-case services, DTOs, interfaces (ports)"]
   Dom["WealthPortal.Domain<br/>entities, state machines, business rules"]
   Api --> App
@@ -319,6 +319,6 @@ Runs on an AWS free-plan account in Mumbai (ap-south-1).
 | Access | **IAM role** on the server, **Session Manager** for admin | No access keys, no SSH port |
 | Secrets | Root-only environment file on the server | Keys generated on the server, never in Git or the image |
 | AI | **Google Gemini** (free tier) | Falls back to the rule engine on any error; Claude on Bedrock is the alternative adapter |
-| Email | File drop inside the container | The SES adapter exists but is not switched on |
+| Email | File drop inside the container | Notifications are shown in the app; real email is not set up |
 
 Production would add: HTTPS everywhere, Secrets Manager, SES, CloudWatch logs and alarms, Multi-AZ RDS, and two or more app servers behind a load balancer.

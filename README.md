@@ -168,7 +168,7 @@ Settings the server needs (names only; values are secrets):
 ## Current status and limits
 
 - **HTTPS:** CloudFront is configured but waiting for AWS account verification. Until then the app is served over plain HTTP, so the secure refresh cookie isn't kept and refreshing the page signs you out.
-- **Email:** emails are written to files inside the container. An Amazon SES adapter exists but isn't switched on.
+- **Email:** customers see their notifications in the app. Emails are only written to files inside the container; sending real email (for example with Amazon SES) is a next step.
 - **AI:** Gemini runs on the free tier, so only made-up data should be used.
 - **Single server:** one EC2 instance and a single-AZ database. Production would add a load balancer, two or more app servers, Multi-AZ RDS, Secrets Manager, CloudWatch alarms and a CI/CD pipeline.
 
