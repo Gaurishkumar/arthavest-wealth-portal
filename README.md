@@ -4,7 +4,7 @@ A full-stack wealth management portal. Customers register, complete a profile, u
 
 Built for an internship pre-assessment (Project 3: Wealth Management, .NET Core + AWS).
 
-![Arthavest system architecture](docs/images/architecture.png)
+![Arthavest cloud architecture](docs/images/architecture.png)
 
 ## Features
 
@@ -27,6 +27,8 @@ Built for an internship pre-assessment (Project 3: Wealth Management, .NET Core 
 | Tests | xUnit, NSubstitute, WebApplicationFactory, Vitest |
 
 ## Architecture in short
+
+![Arthavest application architecture](docs/images/application-architecture.png)
 
 - **Modular monolith.** One deployable app serves both the REST API and the built React pages. One team and one database don't justify microservices, and the module boundaries keep it easy to split later.
 - **Clean Architecture.** Four projects with dependencies pointing inward: `Api` → `Application` → `Domain`, with `Infrastructure` implementing the interfaces that `Application` defines. Business rules live in the domain entities, so they're tested without a database.

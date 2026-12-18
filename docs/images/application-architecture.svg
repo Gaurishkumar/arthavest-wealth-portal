@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <title>Arthavest Wealth Portal: application architecture</title>
+  <desc>A React client calls one ASP.NET Core application organised in four layers: Api, Application, Domain and Infrastructure. Infrastructure implements the application's interfaces and connects to SQL Server, S3, the AI providers and email.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#545b64"/></marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f5d9e"/></marker>
+    <style>
+      .h { font-size: 15px; font-weight: 700; }
+      .sub { font-size: 11.5px; }
+      .chip rect { rx: 4; }
+      .chip text { font-size: 12px; text-anchor: middle; }
+      .flow { fill: none; stroke: #545b64; stroke-width: 1.6; marker-end: url(#arr); }
+      .dep { fill: none; stroke: #2f5d9e; stroke-width: 1.6; marker-end: url(#arr-b); }
+      .impl { fill: none; stroke: #2f5d9e; stroke-width: 1.6; stroke-dasharray: 6 4; marker-end: url(#arr-b); }
+      .lbl { font-size: 11px; fill: #545b64; }
+      .ext text.t { font-size: 13px; font-weight: 600; fill: #232f3e; }
+      .ext text.s { font-size: 11.5px; fill: #545b64; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="40" y="50" font-size="24" font-weight="700" fill="#232f3e">Arthavest Wealth Portal</text>
+  <text x="40" y="74" font-size="14" fill="#545b64">Application architecture</text>
+
+  <!-- Client -->
+  <rect x="40" y="130" width="270" height="300" rx="6" fill="#f7f8fa" stroke="#c9ced6"/>
+  <text x="60" y="160" class="h" fill="#232f3e">Web client</text>
+  <text x="60" y="179" class="sub" fill="#545b64">React 19 · TypeScript · Vite</text>
+  <g class="chip" fill="#232f3e">
+    <g><rect x="60" y="200" width="230" height="40" fill="#ffffff" stroke="#c9ced6"/><text x="175" y="225">Pages by role</text></g>
+    <g><rect x="60" y="252" width="230" height="40" fill="#ffffff" stroke="#c9ced6"/><text x="175" y="277">Auth context</text></g>
+    <g><rect x="60" y="304" width="230" height="40" fill="#ffffff" stroke="#c9ced6"/><text x="175" y="329">API client · token refresh</text></g>
+    <g><rect x="60" y="356" width="230" height="40" fill="#ffffff" stroke="#c9ced6"/><text x="175" y="381">TanStack Query cache</text></g>
+  </g>
+
+  <!-- Server -->
+  <rect x="380" y="110" width="860" height="740" rx="6" fill="none" stroke="#232f3e" stroke-width="1.4"/>
+  <text x="400" y="138" class="h" fill="#232f3e">ASP.NET Core 10</text>
+  <text x="540" y="138" class="sub" fill="#545b64">single deployable · serves the API and the built client</text>
+
+  <!-- Api -->
+  <rect x="410" y="160" width="800" height="130" rx="6" fill="#1f2a44"/>
+  <text x="430" y="188" class="h" fill="#ffffff">Api</text>
+  <text x="470" y="188" class="sub" fill="#b9c4d8">presentation</text>
+  <g class="chip" fill="#1f2a44">
+    <g><rect x="430" y="210" width="140" height="56" fill="#e9edf5"/><text x="500" y="243">Controllers</text></g>
+    <g><rect x="585" y="210" width="140" height="56" fill="#e9edf5"/><text x="655" y="235">JWT + refresh</text><text x="655" y="252">cookie</text></g>
+    <g><rect x="740" y="210" width="140" height="56" fill="#e9edf5"/><text x="810" y="235">Role-based</text><text x="810" y="252">authorization</text></g>
+    <g><rect x="895" y="210" width="140" height="56" fill="#e9edf5"/><text x="965" y="243">Rate limiting</text></g>
+    <g><rect x="1050" y="210" width="140" height="56" fill="#e9edf5"/><text x="1120" y="235">Errors and</text><text x="1120" y="252">security headers</text></g>
+  </g>
+
+  <!-- Application -->
+  <rect x="410" y="320" width="800" height="130" rx="6" fill="#2f5d9e"/>
+  <text x="430" y="348" class="h" fill="#ffffff">Application</text>
+  <text x="530" y="348" class="sub" fill="#d3def0">use cases</text>
+  <g class="chip" fill="#1f2a44">
+    <g><rect x="430" y="370" width="140" height="56" fill="#eef3fa"/><text x="500" y="395">Profiles and</text><text x="500" y="412">documents</text></g>
+    <g><rect x="585" y="370" width="140" height="56" fill="#eef3fa"/><text x="655" y="395">Applications</text><text x="655" y="412">and reviews</text></g>
+    <g><rect x="740" y="370" width="140" height="56" fill="#eef3fa"/><text x="810" y="395">Support and</text><text x="810" y="412">AI assistant</text></g>
+    <g><rect x="895" y="370" width="140" height="56" fill="#eef3fa"/><text x="965" y="395">Administration</text><text x="965" y="412">and audit</text></g>
+    <g><rect x="1050" y="370" width="140" height="56" fill="#ffffff" stroke="#ffffff"/><text x="1120" y="395" font-weight="700">Ports</text><text x="1120" y="412">interfaces</text></g>
+  </g>
+
+  <!-- Domain -->
+  <rect x="410" y="480" width="800" height="130" rx="6" fill="#5b86c4"/>
+  <text x="430" y="508" class="h" fill="#ffffff">Domain</text>
+  <text x="500" y="508" class="sub" fill="#eef3fa">business rules · no framework code</text>
+  <g class="chip" fill="#1f2a44">
+    <g><rect x="430" y="530" width="180" height="56" fill="#f3f6fb"/><text x="520" y="563">Entities</text></g>
+    <g><rect x="625" y="530" width="180" height="56" fill="#f3f6fb"/><text x="715" y="555">Application</text><text x="715" y="572">state machine</text></g>
+    <g><rect x="820" y="530" width="180" height="56" fill="#f3f6fb"/><text x="910" y="555">Eligibility and</text><text x="910" y="572">profile rules</text></g>
+    <g><rect x="1015" y="530" width="175" height="56" fill="#f3f6fb"/><text x="1102" y="563">Roles</text></g>
+  </g>
+
+  <!-- Infrastructure -->
+  <rect x="410" y="650" width="800" height="120" rx="6" fill="#ffffff" stroke="#2f5d9e" stroke-width="1.6"/>
+  <text x="430" y="678" class="h" fill="#1f2a44">Infrastructure</text>
+  <text x="550" y="678" class="sub" fill="#545b64">adapters</text>
+  <g class="chip" fill="#1f2a44">
+    <g><rect x="430" y="694" width="140" height="60" fill="#f3f6fb"/><text x="500" y="719">EF Core</text><text x="500" y="736">Identity</text></g>
+    <g><rect x="585" y="694" width="140" height="60" fill="#f3f6fb"/><text x="655" y="719">PAN encryption</text><text x="655" y="736">AES-GCM</text></g>
+    <g><rect x="740" y="694" width="140" height="60" fill="#f3f6fb"/><text x="810" y="719">Document</text><text x="810" y="736">storage</text></g>
+    <g><rect x="895" y="694" width="140" height="60" fill="#f3f6fb"/><text x="965" y="719">AI providers</text><text x="965" y="736">and fallback</text></g>
+    <g><rect x="1050" y="694" width="140" height="60" fill="#f3f6fb"/><text x="1120" y="719">Outbox</text><text x="1120" y="736">worker</text></g>
+  </g>
+
+  <!-- Dependencies -->
+  <line class="dep" x1="810" y1="290" x2="810" y2="318"/>
+  <line class="dep" x1="810" y1="450" x2="810" y2="478"/>
+  <path class="impl" d="M1225,724 L1225,398 L1196,398"/>
+  <text x="1232" y="580" class="lbl" fill="#2f5d9e" transform="rotate(-90 1232 580)" text-anchor="middle">implements ports</text>
+  <path class="dep" d="M395,724 L395,560 L408,560"/>
+  <text x="389" y="640" class="lbl" fill="#2f5d9e" transform="rotate(-90 389 640)" text-anchor="middle">uses entities</text>
+
+  <!-- Client to Api -->
+  <path class="flow" d="M310,240 L406,240"/>
+  <text x="345" y="228" class="lbl" text-anchor="middle">HTTPS</text>
+  <text x="345" y="258" class="lbl" text-anchor="middle">REST · JSON</text>
+
+  <!-- External systems -->
+  <g class="ext">
+    <rect x="1310" y="130" width="250" height="720" rx="6" fill="#f7f8fa" stroke="#c9ced6"/>
+    <text x="1330" y="160" class="t" style="font-size:15px;font-weight:700">External services</text>
+
+    <g transform="translate(1330,425)"><rect width="44" height="44" rx="5" fill="#3b48cc"/><ellipse cx="22" cy="14" rx="10" ry="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12,14 v16 a10,3.6 0 0 0 20,0 v-16 M12,22 a10,3.6 0 0 0 20,0" fill="none" stroke="#fff" stroke-width="1.8"/></g>
+    <text x="1386" y="443" class="t">SQL Server</text><text x="1386" y="461" class="s">Amazon RDS</text>
+
+    <g transform="translate(1330,345)"><rect width="44" height="44" rx="5" fill="#7aa116"/><path d="M12,13 L32,13 L29,33 L15,33 z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="22" cy="13" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.6"/></g>
+    <text x="1386" y="363" class="t">Document storage</text><text x="1386" y="381" class="s">Amazon S3 · local disk</text>
+
+    <g transform="translate(1330,265)"><rect width="44" height="44" rx="5" fill="#ffffff" stroke="#c9ced6"/><path d="M22,9 C23.5,19 26,21.5 35,22 C26,22.5 23.5,25 22,35 C20.5,25 18,22.5 9,22 C18,21.5 20.5,19 22,9 z" fill="#5b6fe0"/></g>
+    <text x="1386" y="283" class="t">AI model</text><text x="1386" y="301" class="s">Gemini · Claude · rules</text>
+
+    <g transform="translate(1330,185)"><rect width="44" height="44" rx="5" fill="#545b64"/><rect x="10" y="14" width="24" height="17" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10,15 l12,9 l12,-9" fill="none" stroke="#fff" stroke-width="1.8"/></g>
+    <text x="1386" y="203" class="t">Email</text><text x="1386" y="221" class="s">File drop · Amazon SES</text>
+
+    <line x1="1330" y1="510" x2="1540" y2="510" stroke="#dde1e7"/>
+    <text x="1330" y="540" class="t" style="font-size:13px">Design principles</text>
+    <g font-size="12" fill="#232f3e">
+      <text x="1330" y="568">• Dependencies point inward</text>
+      <text x="1330" y="592">• Ownership checked in every query</text>
+      <text x="1330" y="616">• One transaction per decision</text>
+      <text x="1330" y="640">• Optimistic concurrency</text>
+      <text x="1330" y="664">• Personal data removed before AI</text>
+      <text x="1330" y="688">• AI failure falls back to rules</text>
+      <text x="1330" y="712">• Secrets only in configuration</text>
+    </g>
+  </g>
+
+  <!-- Infrastructure to externals (nested so the lines never cross) -->
+  <path class="flow" d="M1120,754 V782 H1264 V207 H1326"/>
+  <path class="flow" d="M965,754 V796 H1276 V287 H1326"/>
+  <path class="flow" d="M810,754 V810 H1288 V367 H1326"/>
+  <path class="flow" d="M500,754 V824 H1300 V447 H1326"/>
+
+  <!-- Key -->
+  <g transform="translate(40,480)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="#232f3e">Key</text>
+    <line x1="0" y1="24" x2="40" y2="24" class="dep"/><text x="52" y="28" class="lbl">depends on</text>
+    <line x1="0" y1="50" x2="40" y2="50" class="impl"/><text x="52" y="54" class="lbl">implements an interface</text>
+    <line x1="0" y1="76" x2="40" y2="76" class="flow"/><text x="52" y="80" class="lbl">calls at run time</text>
+  </g>
+</svg>
