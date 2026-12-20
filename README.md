@@ -1,3 +1,9 @@
+
+
+https://github.com/user-attachments/assets/4b81699f-caca-4b85-ad72-5348c0c7ef7d
+
+
+
 # Arthavest Wealth Portal
 
 A full-stack wealth management portal. Customers register, complete a profile, upload KYC documents, apply for banking and investment products, and follow each application. KYC officers review and decide, and customers are notified. Support agents answer tickets with an AI assistant that summarises each ticket, reads its sentiment, drafts a reply and suggests next actions.
